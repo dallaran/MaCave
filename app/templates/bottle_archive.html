@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Archive After Tasting{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-1">Archive After Tasting</h1>
+                <p class="text-muted mb-3">
+                    Bottle #{{ bottle.id }}: <strong>{{ bottle.wine.domaine }} - {{ bottle.wine.nom }} ({{ bottle.wine.millesime }})</strong>
+                </p>
+                <div class="alert alert-light border small">
+                    This bottle will be removed from its shelf and added to your personal history.
+                    If you enter a rating (between 0 and 20), your evaluation will be shared with the community without revealing your private stock.
+                </div>
+
+                <form method="post" action="{{ url_for('bottles.bottle_archive', id_bottle=bottle.id) }}">
+                    <div class="mb-3">
+                        <label for="date_sortie" class="form-label">Tasting / exit date</label>
+                        <input type="date" class="form-control" id="date_sortie" name="date_sortie"
+                               value="{{ date_sortie or today_iso }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="note" class="form-label">Rating out of 20 (optional if not rating this wine)</label>
+                        <input type="number" class="form-control" id="note" name="note"
+                               min="0" max="20" step="0.5" value="{{ note or '' }}" placeholder="e.g. 16">
+                    </div>
+                    <div class="mb-3">
+                        <label for="comment" class="form-label">Tasting comment (optional)</label>
+                        <textarea class="form-control" id="comment" name="comment" rows="3"
+                                  placeholder="Aromas, balance, food pairings...">{{ comment or '' }}</textarea>
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('cellar.stock') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-success">Confirm Archive</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

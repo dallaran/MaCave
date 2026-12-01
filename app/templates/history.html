@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Tasting History{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+        <h1 class="h3 mb-0">Personal Tasting History</h1>
+        <p class="text-muted small mb-0">Archived bottles. When sorting by personal rating, unrated tastings are placed at the end.</p>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" action="{{ url_for('catalog.history') }}" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label for="sort_by" class="form-label small">Sort by</label>
+                <select class="form-select form-select-sm" id="sort_by" name="sort_by">
+                    <option value="date_sortie" {% if sort_by == 'date_sortie' %}selected{% endif %}>Exit date</option>
+                    <option value="note_personnelle" {% if sort_by == 'note_personnelle' %}selected{% endif %}>Personal rating</option>
+                    <option value="domaine" {% if sort_by == 'domaine' %}selected{% endif %}>Estate / Domaine</option>
+                    <option value="nom" {% if sort_by == 'nom' %}selected{% endif %}>Name / Cuvée</option>
+                    <option value="millesime" {% if sort_by == 'millesime' %}selected{% endif %}>Vintage</option>
+                    <option value="prix" {% if sort_by == 'prix' %}selected{% endif %}>Price</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="order" class="form-label small">Direction</label>
+                <select class="form-select form-select-sm" id="order" name="order">
+                    <option value="desc" {% if order == 'desc' %}selected{% endif %}>Descending</option>
+                    <option value="asc" {% if order == 'asc' %}selected{% endif %}>Ascending</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-sm btn-dark w-100">Apply</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        {% if entries %}
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Exit date</th>
+                        <th>Wine</th>
+                        <th>Vintage</th>
+                        <th>Price</th>
+                        <th>Personal rating</th>
+                        <th>Comment</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in entries %}
+                    <tr>
+                        <td>{{ entry.bottle.date_sortie }}</td>
+                        <td>
+                            <a href="{{ url_for('catalog.wine_detail', id_wine=entry.bottle.wine.id_wine) }}" class="fw-semibold text-decoration-none">
+                                {{ entry.bottle.wine.domaine }} - {{ entry.bottle.wine.nom }}
+                            </a>
+                        </td>
+                        <td>{{ entry.bottle.wine.millesime }}</td>
+                        <td>{{ "%.2f"|format(entry.bottle.price) }} €</td>
+                        <td>
+                            {% if entry.evaluation %}
+                                <span class="badge bg-dark">{{ entry.evaluation.note }}/20</span>
+                            {% else %}
+                                <span class="text-muted small">Unrated</span>
+                            {% endif %}
+                        </td>
+                        <td class="small">{{ entry.evaluation.comment if entry.evaluation and entry.evaluation.comment else '-' }}</td>
+                        <td class="text-end">
+                            {% if entry.evaluation %}
+                                <a href="{{ url_for('catalog.evaluation_edit', id_eval=entry.evaluation.id_eval) }}"
+                                   class="btn btn-sm btn-outline-secondary">Edit Rating</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-muted mb-0">Your history is currently empty.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,357 @@
+<mxfile host="65bd71144e">
+    <diagram id="macave-use-case" name="1. Use Case Diagram">
+        <mxGraphModel dx="1983" dy="919" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="l_u11" edge="1" parent="1" source="actor_user" style="endArrow=none;html=1;rounded=0;exitX=0.8;exitY=1;exitDx=0;exitDy=0;" target="uc11">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_u8" edge="1" parent="1" source="actor_user" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.3;exitDx=0;exitDy=0;" target="uc8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_u2" edge="1" parent="1" source="actor_user" style="endArrow=none;html=1;rounded=0;" target="uc2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=16;" value="MaCave - Use Case Diagram" vertex="1">
+                    <mxGeometry height="30" width="380" x="380" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="actor_visitor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;" value="Unauthenticated&#xa;Visitor" vertex="1">
+                    <mxGeometry height="75" width="40" x="70" y="105" as="geometry"/>
+                </mxCell>
+                <mxCell id="actor_user" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;" value="Authenticated&#xa;User" vertex="1">
+                    <mxGeometry height="75" width="40" x="70" y="385" as="geometry"/>
+                </mxCell>
+                <mxCell id="sys_box" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#f8f9fa;strokeColor=#666666;fontStyle=1;fontSize=13;" value="MaCave Web Application (Flask Blueprints + SQLite)" vertex="1">
+                    <mxGeometry height="650" width="840" x="210" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc1" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Register Account &amp;&#xa;Create Private Cellar" vertex="1">
+                    <mxGeometry height="55" width="230" x="60" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc2" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Sign In / Sign Out" vertex="1">
+                    <mxGeometry height="50" width="230" x="60" y="125" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc4" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Manage Shelves&lt;br&gt;(Create / Edit / Delete)" vertex="1">
+                    <mxGeometry height="60" width="240" x="60" y="288" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc5" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Add Identical Bottles" vertex="1">
+                    <mxGeometry height="60" width="240" x="60" y="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc6" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Edit Price / Move /&lt;br&gt;Remove Bottle" vertex="1">
+                    <mxGeometry height="60" width="240" x="60" y="445" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc7" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Archive Bottle &amp;amp;&lt;br&gt;Rate Tasting" vertex="1">
+                    <mxGeometry height="60" width="240" x="60" y="535" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc8" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Browse / Search / Filter /&#xa;Sort Stock &amp; Catalog" vertex="1">
+                    <mxGeometry height="60" width="250" x="510" y="195" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc9" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Create / Reuse Wine Reference&#xa;(Deduplication)" vertex="1">
+                    <mxGeometry height="60" width="250" x="510" y="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc10" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="View Wine Details &amp;&#xa;Community Ratings" vertex="1">
+                    <mxGeometry height="60" width="250" x="510" y="455" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc11" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="View Tasting History &amp;amp;&lt;br&gt;Edit Own Evaluation" vertex="1">
+                    <mxGeometry height="60" width="250" x="510" y="550" as="geometry"/>
+                </mxCell>
+                <mxCell id="inc1" edge="1" parent="sys_box" source="uc5" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;" target="uc9" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ext1" edge="1" parent="sys_box" source="uc7" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;" target="uc10" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc3" parent="sys_box" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Update Profile &amp;&#xa;View Dashboard" vertex="1">
+                    <mxGeometry height="55" width="230" x="60" y="195" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_v1" edge="1" parent="1" source="actor_visitor" style="endArrow=none;html=1;rounded=0;" target="uc1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_v2" edge="1" parent="1" source="actor_visitor" style="endArrow=none;html=1;rounded=0;" target="uc2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_u3" edge="1" parent="1" source="actor_user" style="endArrow=none;html=1;rounded=0;" target="uc3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_u4" edge="1" parent="1" source="actor_user" style="endArrow=none;html=1;rounded=0;" target="uc4">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_u5" edge="1" parent="1" source="actor_user" style="endArrow=none;html=1;rounded=0;" target="uc5">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_u6" edge="1" parent="1" source="actor_user" style="endArrow=none;html=1;rounded=0;" target="uc6">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_u7" edge="1" parent="1" source="actor_user" style="endArrow=none;html=1;rounded=0;" target="uc7">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_u10" edge="1" parent="1" source="actor_user" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.7;exitDx=0;exitDy=0;" target="uc10">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="macave-class-diagram" name="2. Class Diagram">
+        <mxGraphModel dx="2044" dy="1867" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="920" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="cd_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=16;" value="MaCave - Class Diagram" vertex="1">
+                    <mxGeometry height="30" width="420" x="337.5" y="-20" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_user" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="User" vertex="1">
+                    <mxGeometry height="204" width="275" x="40" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_user_attrs" parent="cls_user" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ id_user : int&lt;br/&gt;+ username : str&lt;br/&gt;+ mdp_hash : str&lt;br/&gt;+ mail : str" vertex="1">
+                    <mxGeometry height="76" width="275" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_user_sep" parent="cls_user" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" value="" vertex="1">
+                    <mxGeometry height="8" width="275" y="104" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_user_methods" parent="cls_user" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ check_password(plain_password) : bool&lt;br/&gt;+ get_cave(db) : Cave&lt;br/&gt;+ update_profile(db, username, mail, pwd)&lt;br/&gt;+ register(db, user, pwd, mail, cave) : User&lt;br/&gt;+ authenticate(db, id, pwd) : User | None" vertex="1">
+                    <mxGeometry height="92" width="275" y="112" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_cave" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="Cave" vertex="1">
+                    <mxGeometry height="204" width="275" x="410" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_cave_attrs" parent="cls_cave" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ id_cave : int&lt;br/&gt;+ name_cave : str&lt;br/&gt;+ id_user : int" vertex="1">
+                    <mxGeometry height="60" width="275" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_cave_sep" parent="cls_cave" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" value="" vertex="1">
+                    <mxGeometry height="8" width="275" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_cave_methods" parent="cls_cave" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ check_owner(user_id) : None&lt;br/&gt;+ get_shelves(db) : list[Shelf]&lt;br/&gt;+ add_shelf(db, name, cap, uid) : Shelf&lt;br/&gt;+ get_bottles_in_stock(db, ...) : list[Bottle]&lt;br/&gt;+ get_history(db, sort_by, order) : list&lt;br/&gt;+ get_dashboard_stats(db) : dict" vertex="1">
+                    <mxGeometry height="108" width="275" y="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_shelf" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="Shelf" vertex="1">
+                    <mxGeometry height="236" width="265" x="780" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_shelf_attrs" parent="cls_shelf" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ id_shelf : int&lt;br/&gt;+ name : str&lt;br/&gt;+ max_capacity : int&lt;br/&gt;+ id_cave : int" vertex="1">
+                    <mxGeometry height="76" width="265" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_shelf_sep" parent="cls_shelf" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" value="" vertex="1">
+                    <mxGeometry height="8" width="265" y="104" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_shelf_methods" parent="cls_shelf" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_bottles(db) : list[Bottle]&lt;br/&gt;+ get_occupation(db) : int&lt;br/&gt;+ get_free_space(db) : int&lt;br/&gt;+ get_fill_rate(db) : float&lt;br/&gt;+ is_full(db) : bool&lt;br/&gt;+ update(db, name, cap, uid) : None&lt;br/&gt;+ delete(db, uid) : None" vertex="1">
+                    <mxGeometry height="124" width="265" y="112" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_wine" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="Wine" vertex="1">
+                    <mxGeometry height="268" width="275" x="40" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_wine_attrs" parent="cls_wine" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ id_wine : int&lt;br&gt;+ domaine : str&lt;br&gt;+ nom : str&lt;br&gt;+ type : str&lt;br&gt;+ millesime : int&lt;br&gt;+ region : str&lt;br&gt;+ description : str" vertex="1">
+                    <mxGeometry height="140" width="275" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_wine_sep" parent="cls_wine" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" value="" vertex="1">
+                    <mxGeometry height="8" width="275" y="168" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_wine_methods" parent="cls_wine" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_evaluations(db) : list[Evaluation]&lt;br/&gt;+ get_average_note(db) : float | None&lt;br/&gt;+ build_normalized_key(...) : str&lt;br/&gt;+ get_or_create(db, ...) : Wine&lt;br/&gt;+ get_all(db) : list[Wine]" vertex="1">
+                    <mxGeometry height="92" width="275" y="176" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_bottle" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Bottle" vertex="1">
+                    <mxGeometry height="252" width="275" x="410" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_bottle_attrs" parent="cls_bottle" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ id : int&lt;br/&gt;+ price : float&lt;br/&gt;+ date_ajout : str&lt;br/&gt;+ status : str&lt;br/&gt;+ date_sortie : str | None&lt;br/&gt;+ id_cave : int&lt;br/&gt;+ id_shelf : int | None" vertex="1">
+                    <mxGeometry height="124" width="275" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_bottle_sep" parent="cls_bottle" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#d6b656;" value="" vertex="1">
+                    <mxGeometry height="8" width="275" y="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_bottle_methods" parent="cls_bottle" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ add_multiple(db, cave, shelf, wine, qty, ...)&lt;br/&gt;+ move(db, target_shelf, uid) : None&lt;br/&gt;+ update_price(db, price, uid) : None&lt;br/&gt;+ delete(db, uid) : None&lt;br/&gt;+ archive(db, uid, note, comment, date)" vertex="1">
+                    <mxGeometry height="92" width="275" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_eval" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="Evaluation" vertex="1">
+                    <mxGeometry height="220" width="265" x="780" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_eval_attrs" parent="cls_eval" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ id_eval : int&lt;br/&gt;+ note : float&lt;br/&gt;+ comment : str&lt;br/&gt;+ date_eval : str&lt;br/&gt;+ id_user : int&lt;br/&gt;+ id_wine : int&lt;br/&gt;+ id_bottle : int&lt;br/&gt;+ author_username : str" vertex="1">
+                    <mxGeometry height="140" width="265" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_eval_sep" parent="cls_eval" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#9673a6;" value="" vertex="1">
+                    <mxGeometry height="8" width="265" y="168" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_eval_methods" parent="cls_eval" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ update(db, uid, note, comment) : None&lt;br/&gt;+ get_by_id(db, id_eval) : Evaluation" vertex="1">
+                    <mxGeometry height="44" width="265" y="176" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_db" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="DB" vertex="1">
+                    <mxGeometry height="188" width="290" x="410" y="690" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_db_attrs" parent="cls_db" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ db_name : str&lt;br/&gt;+ conn : sqlite3.Connection" vertex="1">
+                    <mxGeometry height="44" width="290" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_db_sep" parent="cls_db" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#666666;" value="" vertex="1">
+                    <mxGeometry height="8" width="290" y="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls_db_methods" parent="cls_db" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ create_tables() / is_empty() : bool&lt;br/&gt;+ create_user_with_cave(...) : (int, int)&lt;br/&gt;+ add_bottles(...) / move_bottle(...)&lt;br/&gt;+ archive_bottle(...) : int | None&lt;br/&gt;+ get_average_note_by_wine(id) : float | None&lt;br/&gt;+ close() : None" vertex="1">
+                    <mxGeometry height="108" width="290" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_user_cave" edge="1" parent="1" source="cls_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=12;endArrow=none;fontSize=11;" target="cls_cave" value="owns (1 .. 1)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_cave_shelf" edge="1" parent="1" source="cls_cave" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=12;endArrow=none;fontSize=11;" target="cls_shelf" value="contains (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_cave_bottle" edge="1" parent="1" source="cls_cave" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=12;endArrow=none;fontSize=11;" target="cls_bottle" value="stores (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_shelf_bottle" edge="1" parent="1" source="cls_shelf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=0;startSize=12;endArrow=none;fontSize=11;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="cls_bottle" value="holds in stock (0..1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_wine_bottle" edge="1" parent="1" source="cls_wine" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=0;startSize=12;endArrow=none;fontSize=11;" target="cls_bottle" value="referenced by (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_bottle_eval" edge="1" parent="1" source="cls_bottle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;fontSize=11;" target="cls_eval" value="produces (1 .. 0..1)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_wine_eval" edge="1" parent="1" source="cls_wine" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cls_eval" value="rated by (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="177" y="655"/>
+                            <mxPoint x="912" y="655"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel_user_eval" edge="1" parent="1" source="cls_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;fontSize=11;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cls_eval" value="authors (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="177.5" y="40"/>
+                            <mxPoint x="1095" y="40"/>
+                            <mxPoint x="1095" y="455"/>
+                            <mxPoint x="1045" y="455"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel_bottle_db" edge="1" parent="1" source="cls_bottle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endSize=10;fontSize=11;" target="cls_db" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="macave-sequence-archive" name="3. Sequence Diagram (Archive &amp; Evaluate)">
+        <mxGraphModel dx="1346" dy="887" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sq_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;" value="MaCave - Sequence Diagram: Archive Bottle After Tasting &amp; Record Evaluation" vertex="1">
+                    <mxGeometry height="30" width="660" x="250" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="ll_user" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;size=40;fontSize=11;" value="Authenticated User" vertex="1">
+                    <mxGeometry height="710" width="20" x="90" y="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="ll_route" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="bottles_bp&#xa;(routes/bottles.py)" vertex="1">
+                    <mxGeometry height="710" width="150" x="235" y="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="ll_helpers" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="helpers&#xa;(routes/helpers.py)" vertex="1">
+                    <mxGeometry height="710" width="150" x="445" y="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="ll_bottle" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="bottle : Bottle&#xa;(models/bottle.py)" vertex="1">
+                    <mxGeometry height="710" width="150" x="665" y="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="ll_db" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="db : DB&#xa;(bdd.py - SQLite)" vertex="1">
+                    <mxGeometry height="710" width="150" x="905" y="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="opt_frame" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=140;height=22;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=5;fillColor=none;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="opt [note is not None]" vertex="1">
+                    <mxGeometry height="75" width="210" x="920" y="545" as="geometry"/>
+                </mxCell>
+                <mxCell id="sm1" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="1. POST /bouteilles/&lt;id&gt;/archiver (date_sortie, note, comment)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="100" y="145" as="sourcePoint"/>
+                        <mxPoint x="310" y="145" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm2" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="2. get_owned_bottle_or_abort(id_bottle)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="310" y="185" as="sourcePoint"/>
+                        <mxPoint x="520" y="185" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm3" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="3. get_bottle_by_id(id_bottle)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="520" y="220" as="sourcePoint"/>
+                        <mxPoint x="980" y="220" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm4" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;fontSize=11;" value="4. bottle row">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="980" y="255" as="sourcePoint"/>
+                        <mxPoint x="520" y="255" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm5" edge="1" parent="1" style="html=1;align=left;spacingLeft=4;endArrow=block;endFill=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=11;" value="5. check 404 &amp; R1 (id_cave == g.cave.id_cave -&gt; 403)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="555" y="270"/>
+                            <mxPoint x="555" y="305"/>
+                        </Array>
+                        <mxPoint x="520" y="270" as="sourcePoint"/>
+                        <mxPoint x="520" y="305" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm6" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;fontSize=11;" value="6. bottle : Bottle">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="520" y="330" as="sourcePoint"/>
+                        <mxPoint x="310" y="330" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm7" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="7. archive(db, user_id, note, comment, date_sortie)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="310" y="375" as="sourcePoint"/>
+                        <mxPoint x="740" y="375" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm8" edge="1" parent="1" style="html=1;align=left;spacingLeft=4;endArrow=block;endFill=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=11;" value="8. _check_owner(), _check_in_stock() [R8], validate_note() [0..20]">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="775" y="395"/>
+                            <mxPoint x="775" y="435"/>
+                        </Array>
+                        <mxPoint x="740" y="395" as="sourcePoint"/>
+                        <mxPoint x="740" y="435" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm9" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="9. archive_bottle(id, date_sortie, user_id, id_wine, note, comment)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="740" y="475" as="sourcePoint"/>
+                        <mxPoint x="980" y="475" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm10" edge="1" parent="1" style="html=1;align=left;spacingLeft=4;endArrow=block;endFill=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=11;" value="10. BEGIN TX: UPDATE bottle SET status=&#39;archivee&#39;, id_shelf=NULL">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1015" y="495"/>
+                            <mxPoint x="1015" y="535"/>
+                        </Array>
+                        <mxPoint x="980" y="495" as="sourcePoint"/>
+                        <mxPoint x="980" y="535" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm11" edge="1" parent="1" style="html=1;align=left;spacingLeft=4;endArrow=block;endFill=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=11;" value="11. [note != None] INSERT INTO evaluation (...) &amp; COMMIT">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1015" y="560"/>
+                            <mxPoint x="1015" y="600"/>
+                        </Array>
+                        <mxPoint x="980" y="560" as="sourcePoint"/>
+                        <mxPoint x="980" y="600" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm12" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;fontSize=11;" value="12. id_eval (or None)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="980" y="640" as="sourcePoint"/>
+                        <mxPoint x="740" y="640" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;fontSize=11;" value="13. Evaluation | None">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="740" y="680" as="sourcePoint"/>
+                        <mxPoint x="310" y="680" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sm14" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;fontSize=11;" value="14. 302 Redirect /historique (flash confirmation)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="310" y="725" as="sourcePoint"/>
+                        <mxPoint x="100" y="725" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

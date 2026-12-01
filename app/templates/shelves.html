@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}My Shelves{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="h5 mb-3">Create a shelf</h1>
+                <form method="post" action="{{ url_for('cellar.shelves_list') }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Shelf name</label>
+                        <input type="text" class="form-control" id="name" name="name"
+                               placeholder="e.g. Top Bordeaux Rack" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="max_capacity" class="form-label">Maximum capacity (bottles)</label>
+                        <input type="number" class="form-control" id="max_capacity" name="max_capacity"
+                               min="1" step="1" value="10" required>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">Add Shelf</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h2 class="h5 mb-0">Shelves in {{ current_cave.name_cave }}</h2>
+            </div>
+            <div class="card-body">
+                {% if shelves_data %}
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Occupancy</th>
+                                    <th style="width: 30%;">Fill rate</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in shelves_data %}
+                                <tr>
+                                    <td class="fw-semibold">{{ item.shelf.name }}</td>
+                                    <td>{{ item.occupation }} / {{ item.shelf.max_capacity }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="progress flex-grow-1" style="height: 8px;">
+                                                <div class="progress-bar {% if item.fill_rate >= 100 %}bg-danger{% elif item.fill_rate >= 80 %}bg-warning{% else %}bg-success{% endif %}"
+                                                     style="width: {{ item.fill_rate }}%;"></div>
+                                            </div>
+                                            <span class="small">{{ item.fill_rate }} %</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="{{ url_for('cellar.shelf_detail', id_shelf=item.shelf.id_shelf) }}"
+                                           class="btn btn-sm btn-outline-dark">Open</a>
+                                        <form method="post" action="{{ url_for('cellar.shelf_delete', id_shelf=item.shelf.id_shelf) }}"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Confirm deletion of this shelf?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                    {% if item.occupation > 0 %}title="Shelf is not empty"{% endif %}>
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No shelves created yet. Use the form on the left to get started.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

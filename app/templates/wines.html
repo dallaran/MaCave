@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Wine Catalog{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+        <h1 class="h3 mb-0">Shared Wine Catalog</h1>
+        <p class="text-muted small mb-0">Shared references and averages calculated from recorded evaluations.</p>
+    </div>
+    <a href="{{ url_for('catalog.wine_add') }}" class="btn btn-dark">New Reference</a>
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" action="{{ url_for('catalog.wines_catalog') }}" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label for="search" class="form-label small">Search (name or estate)</label>
+                <input type="text" class="form-control form-control-sm" id="search" name="search" value="{{ search }}">
+            </div>
+            <div class="col-md-2">
+                <label for="type" class="form-label small">Type</label>
+                <select class="form-select form-select-sm" id="type" name="type">
+                    <option value="">All</option>
+                    {% for wt in wine_types %}
+                        <option value="{{ wt }}" {% if wine_type == wt %}selected{% endif %}>{{ wt }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="sort_by" class="form-label small">Sort by</label>
+                <select class="form-select form-select-sm" id="sort_by" name="sort_by">
+                    <option value="domaine" {% if sort_by == 'domaine' %}selected{% endif %}>Estate / Domaine</option>
+                    <option value="nom" {% if sort_by == 'nom' %}selected{% endif %}>Name / Cuvée</option>
+                    <option value="type" {% if sort_by == 'type' %}selected{% endif %}>Type</option>
+                    <option value="millesime" {% if sort_by == 'millesime' %}selected{% endif %}>Vintage</option>
+                    <option value="region" {% if sort_by == 'region' %}selected{% endif %}>Region</option>
+                    <option value="note_communautaire" {% if sort_by == 'note_communautaire' %}selected{% endif %}>Community rating</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="order" class="form-label small">Direction</label>
+                <select class="form-select form-select-sm" id="order" name="order">
+                    <option value="asc" {% if order == 'asc' %}selected{% endif %}>Ascending</option>
+                    <option value="desc" {% if order == 'desc' %}selected{% endif %}>Descending</option>
+                </select>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-sm btn-dark w-100">Go</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        {% if wine_entries %}
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Estate</th>
+                        <th>Name / Cuvée</th>
+                        <th>Type</th>
+                        <th>Vintage</th>
+                        <th>Region</th>
+                        <th>Community rating</th>
+                        <th>In my cellar</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in wine_entries %}
+                    <tr>
+                        <td class="fw-semibold">{{ entry.wine.domaine }}</td>
+                        <td>{{ entry.wine.nom }}</td>
+                        <td><span class="badge bg-secondary">{{ entry.wine.type }}</span></td>
+                        <td>{{ entry.wine.millesime }}</td>
+                        <td>{{ entry.wine.region }}</td>
+                        <td>
+                            {% if entry.avg_note is not none %}
+                                <span class="badge bg-dark">{{ entry.avg_note }}/20</span>
+                                <span class="small text-muted">({{ entry.nb_evals }})</span>
+                            {% else %}
+                                <span class="text-muted small">Unrated</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ entry.my_count }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{{ url_for('catalog.wine_detail', id_wine=entry.wine.id_wine) }}" class="btn btn-sm btn-outline-dark">Details</a>
+                            <a href="{{ url_for('bottles.bottle_add', id_wine=entry.wine.id_wine) }}" class="btn btn-sm btn-outline-primary">+ Stock</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-muted mb-0">No wine references found in the catalog.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

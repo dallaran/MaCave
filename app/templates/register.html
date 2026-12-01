@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">Create a MaCave account</h1>
+                <form method="post" action="{{ url_for('auth.register') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Unique username</label>
+                        <input type="text" class="form-control" id="username" name="username"
+                               value="{{ username or '' }}" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label for="mail" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="mail" name="mail"
+                               value="{{ mail or '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cave_name" class="form-label">Cellar name (optional)</label>
+                        <input type="text" class="form-control" id="cave_name" name="cave_name"
+                               value="{{ cave_name or '' }}" placeholder="e.g. Main Cellar">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label">Password (min. 4 chars)</label>
+                            <input type="password" class="form-control" id="password" name="password" minlength="4" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="password_confirm" class="form-label">Confirm password</label>
+                            <input type="password" class="form-control" id="password_confirm" name="password_confirm" minlength="4" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">Create Account</button>
+                </form>
+                <hr>
+                <p class="text-center mb-0 small">
+                    Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

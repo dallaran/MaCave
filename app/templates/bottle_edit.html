@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Edit Bottle #{{ bottle.id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-1">Edit Bottle #{{ bottle.id }}</h1>
+                <p class="text-muted mb-4">
+                    {{ bottle.wine.domaine }} - {{ bottle.wine.nom }} ({{ bottle.wine.millesime }})
+                </p>
+
+                <form method="post" action="{{ url_for('bottles.bottle_edit', id_bottle=bottle.id) }}">
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Purchase price (€)</label>
+                        <input type="number" class="form-control" id="price" name="price"
+                               min="0" step="0.01" value="{{ bottle.price }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_shelf" class="form-label">Storage shelf</label>
+                        <select class="form-select" id="id_shelf" name="id_shelf" required>
+                            {% for item in shelves_info %}
+                                <option value="{{ item.shelf.id_shelf }}"
+                                        {% if item.shelf.id_shelf == bottle.id_shelf %}selected{% endif %}>
+                                    {{ item.shelf.name }} ({{ item.occupation }}/{{ item.shelf.max_capacity }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('cellar.stock') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-dark">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

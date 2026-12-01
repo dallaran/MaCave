@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Add Bottles{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">Add one or more bottles to stock</h1>
+
+                {% if not shelves_info %}
+                    <div class="alert alert-warning">
+                        You need to create at least one shelf before adding bottles.
+                        <a href="{{ url_for('cellar.shelves_list') }}" class="alert-link">Create a shelf</a>.
+                    </div>
+                {% else %}
+                <form method="post" action="{{ url_for('bottles.bottle_add') }}">
+                    <div class="mb-3">
+                        <label class="form-label d-block fw-semibold">1. Wine reference</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="wine_mode" id="mode_existing" value="existing"
+                                   {% if wines %}checked{% else %}disabled{% endif %} onchange="toggleWineMode()">
+                            <label class="form-check-label" for="mode_existing">Select existing reference</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="wine_mode" id="mode_new" value="new"
+                                   {% if not wines %}checked{% endif %} onchange="toggleWineMode()">
+                            <label class="form-check-label" for="mode_new">Create new reference</label>
+                        </div>
+                    </div>
+
+                    <div id="existing_wine_block" class="mb-4 {% if not wines %}d-none{% endif %}">
+                        <label for="id_wine" class="form-label">Catalog wine</label>
+                        <select class="form-select" id="id_wine" name="id_wine">
+                            <option value="">-- Choose a wine --</option>
+                            {% for w in wines %}
+                                <option value="{{ w.id_wine }}" {% if preselected_wine == w.id_wine %}selected{% endif %}>
+                                    {{ w.domaine }} - {{ w.nom }} ({{ w.millesime }}) - {{ w.type }} - {{ w.region }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div id="new_wine_block" class="border rounded p-3 mb-4 bg-light {% if wines %}d-none{% endif %}">
+                        <h2 class="h6 mb-3">New wine reference</h2>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="domaine" class="form-label">Estate / Domaine</label>
+                                <input type="text" class="form-control" id="domaine" name="domaine" placeholder="e.g. Château Montelena">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="nom" class="form-label">Name or cuvée</label>
+                                <input type="text" class="form-control" id="nom" name="nom" placeholder="e.g. Cabernet Sauvignon">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="type" class="form-label">Type</label>
+                                <select class="form-select" id="type" name="type">
+                                    {% for wt in wine_types %}
+                                        <option value="{{ wt }}">{{ wt }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="millesime" class="form-label">Vintage</label>
+                                <input type="number" class="form-control" id="millesime" name="millesime" min="1800" max="2030" value="2020">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="region" class="form-label">Region</label>
+                                <input type="text" class="form-control" id="region" name="region" placeholder="e.g. California">
+                            </div>
+                            <div class="col-12">
+                                <label for="description" class="form-label">Description (optional)</label>
+                                <textarea class="form-control" id="description" name="description" rows="2"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="photo_url" class="form-label">Label photo URL (optional)</label>
+                                <input type="url" class="form-control" id="photo_url" name="photo_url" placeholder="https://...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <h2 class="h6 mb-3">2. Location and bottle details</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="id_shelf" class="form-label">Storage shelf</label>
+                            <select class="form-select" id="id_shelf" name="id_shelf" required>
+                                {% for item in shelves_info %}
+                                    <option value="{{ item.shelf.id_shelf }}"
+                                            {% if preselected_shelf == item.shelf.id_shelf %}selected{% endif %}>
+                                        {{ item.shelf.name }} ({{ item.occupation }}/{{ item.shelf.max_capacity }} - {{ item.free }} free)
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="quantity" class="form-label">Number of identical bottles</label>
+                            <input type="number" class="form-control" id="quantity" name="quantity" min="1" step="1" value="1" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="price" class="form-label">Unit purchase price (€)</label>
+                            <input type="number" class="form-control" id="price" name="price" min="0" step="0.01" value="0.00" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="date_ajout" class="form-label">Date added</label>
+                            <input type="date" class="form-control" id="date_ajout" name="date_ajout" value="{{ today_iso }}" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('cellar.stock') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-dark">Add to Stock</button>
+                    </div>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function toggleWineMode() {
+    const isNew = document.getElementById("mode_new").checked;
+    document.getElementById("existing_wine_block").classList.toggle("d-none", isNew);
+    document.getElementById("new_wine_block").classList.toggle("d-none", !isNew);
+}
+</script>
+{% endblock %}
